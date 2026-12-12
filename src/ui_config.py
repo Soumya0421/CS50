@@ -56,6 +56,12 @@ class Palette:
     ink_secondary: tuple = (106, 88, 66)
     crimson: tuple = (140, 47, 35)
     gold: tuple = (217, 164, 0)
+    tones: Dict[str, Color] = field(default_factory=lambda: {
+        "Parchment": (239, 228, 204),
+        "Ivory": (244, 239, 224),
+        "Aged": (220, 203, 166),
+        "Grey": (227, 222, 210),
+    })
     player_colors: Tuple[Color, ...] = (
         (140, 47, 35),   # Crimson
         (39, 80, 122),   # Navy
