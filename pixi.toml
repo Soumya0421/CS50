@@ -1,0 +1,12 @@
+[workspace]
+authors = ["Soumya Das <soumyadasjr@gmail.com>"]
+channels = ['conda-forge']
+name = "CS50"
+platforms = ['win-64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = "3.13.*"
+pygame = ">=2.6.1,<3"
