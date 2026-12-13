@@ -2,70 +2,29 @@ import time
 from dataclasses import dataclass
 import pygame
 
-@dataclass(frozen=True)
-class ButtonStyle:
-    background = None
-    foreground = (43, 33, 24)
-    hover_background = (43, 33, 24)
-    hover_foreground = (239, 228, 204)
-    disabled_foreground = (106, 88, 66)
-    border_color = (43, 33, 24)
-    border_width = 0
-    radius = 0
-    underline_width = 2
-    icon_gap = 6
+import time, pygame
+from ui_config import Config
 
-@dataclass(frozen=True)
-class PanelStyle:
-    fill_color = (255, 251, 238, 130)
-    shadow_color = (43, 33, 24, 42)
-    border_color = (43, 33, 24)
-    shadow_offset = (5, 6)
-    border_width = 2
+class ButtonStyle(Config):
+    DEFAULTS = {"background": None, "foreground": (43, 33, 24), "hover_background": (43, 33, 24), "hover_foreground": (239, 228, 204), "disabled_foreground": (106, 88, 66), "border_color": (43, 33, 24), "border_width": 0, "radius": 0, "underline_width": 2, "icon_gap": 6}
 
-@dataclass(frozen=True)
-class LinkStyle:
-    foreground = (106, 88, 66)
-    hover_foreground = (140, 47, 35)
-    underline_width = 1
-    hit_inflate = (12, 8)
+class PanelStyle(Config):
+    DEFAULTS = {"fill_color": (255, 251, 238, 130), "shadow_color": (43, 33, 24, 42), "border_color": (43, 33, 24), "shadow_offset": (5, 6), "border_width": 2}
 
-@dataclass(frozen=True)
-class IconBoxStyle:
-    foreground = (43, 33, 24)
-    border_color = (43, 33, 24)
-    shadow_color = (43, 33, 24, 48)
-    shadow_offset = (2, 3)
-    border_width = 2
-    icon_size = 22
+class LinkStyle(Config):
+    DEFAULTS = {"foreground": (106, 88, 66), "hover_foreground": (140, 47, 35), "underline_width": 1, "hit_inflate": (12, 8)}
 
-@dataclass(frozen=True)
-class TextInputStyle:
-    foreground = (43, 33, 24)
-    placeholder_color = (135, 118, 96)
-    underline_color = (43, 33, 24)
-    focus_color = (140, 47, 35)
-    underline_width = 2
+class IconBoxStyle(Config):
+    DEFAULTS = {"foreground": (43, 33, 24), "border_color": (43, 33, 24), "shadow_color": (43, 33, 24, 48), "shadow_offset": (2, 3), "border_width": 2, "icon_size": 22}
 
-@dataclass(frozen=True)
-class SegmentStyle:
-    foreground = (43, 33, 24)
-    border_color = (43, 33, 24)
-    selected_background = (43, 33, 24)
-    border_width = 2
-    pad_x = 14
-    gap = 8
-    height = 34
+class TextInputStyle(Config):
+    DEFAULTS = {"foreground": (43, 33, 24), "placeholder_color": (135, 118, 96), "underline_color": (43, 33, 24), "focus_color": (140, 47, 35), "underline_width": 2}
 
-@dataclass(frozen=True)
-class SliderStyle:
-    track_color = (106, 88, 66)
-    fill_color = (43, 33, 24)
-    knob_color = (43, 33, 24)
-    track_width = 3
-    fill_width = 4
-    knob_radius = 8
-    height = 24
+class SegmentStyle(Config):
+    DEFAULTS = {"foreground": (43, 33, 24), "border_color": (43, 33, 24), "selected_background": (43, 33, 24), "border_width": 2, "pad_x": 14, "gap": 8, "height": 34}
+
+class SliderStyle(Config):
+    DEFAULTS = {"track_color": (106, 88, 66), "fill_color": (43, 33, 24), "knob_color": (43, 33, 24), "track_width": 3, "fill_width": 4, "knob_radius": 8, "height": 24}
 
 class Button:
     def __init__(self, style=None):

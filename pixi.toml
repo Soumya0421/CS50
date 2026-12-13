@@ -13,3 +13,6 @@ pygame = ">=2.6.1,<3"
 
 [pypi-dependencies]
 pyperclip = ">=1.11.0, <2"
+fastapi = ">=0.168.0, <0.169"
+uvicorn = ">=0.56.0, <0.57"
+requests = ">=2.34.2, <3"
